@@ -520,5 +520,14 @@
     "status": "Unfinished",
     "rating": 4.5,
     "cover": "tb/ffvi.webp"
+  },
+  {
+    "title": "The Legend of Zelda: Ocarina of Time Remake",
+    "creator": "Nintendo",
+    "year": 2026,
+    "type": "Game",
+    "status": "Unfinished",
+    "rating": 4.5,
+    "cover": "tb/ocarina.webp"
   }
 ]
