@@ -477,15 +477,6 @@
     "cover": "tb/vii.webp"
   },
   {
-    "title": "The Saturn System Through the Eyes of Cassini",
-    "creator": "NASA",
-    "year": 2026,
-    "type": "Book",
-    "status": "Finished",
-    "rating": 4,
-    "cover": "tb/31.webp"
-  },
-  {
     "title": "A Breath of Life",
     "creator": "Clarice Lispector",
     "year": 2026,
@@ -527,7 +518,16 @@
     "year": 2026,
     "type": "Game",
     "status": "Unfinished",
-    "rating": 4.5,
+    "rating": 5,
     "cover": "tb/ocarina.webp"
+  },
+  {
+    "title": "Pokopia",
+    "creator": "Game Freak",
+    "year": 2026,
+    "type": "Game",
+    "status": "Unfinished",
+    "rating": 4.5,
+    "cover": "tb/pokopia.webp"
   }
 ]
