@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://snes19xx.github.io/sitemap.xml
