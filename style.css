@@ -168,6 +168,29 @@ body:has(.page-about:not(.grid--hidden)) .my-header::before {
   align-items: center;
   justify-content: center;
   transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  /* `both` would block hover transform */
+  animation: social-in 0.8s cubic-bezier(0.215, 0.61, 0.355, 1) 0.6s backwards;
+}
+
+.social-icon:nth-child(2) {
+  animation-delay: 0.75s;
+}
+
+.social-icon:nth-child(3) {
+  animation-delay: 0.9s;
+}
+
+@keyframes social-in {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .social-icon {
+    animation: none;
+  }
 }
 
 .social-icon:hover {
@@ -247,17 +270,6 @@ body:has(.page-about:not(.grid--hidden)) .my-header::before {
   margin: 0 0 0.5em;
 }
 
-.control__radio {
-  position: absolute;
-  z-index: 10;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  cursor: pointer;
-  opacity: 0;
-}
-
 .control__label {
   white-space: nowrap;
   display: block;
@@ -270,13 +282,14 @@ body:has(.page-about:not(.grid--hidden)) .my-header::before {
   border-radius: 4px;
 }
 
-.control__radio:checked + .control__label {
+.control__label[aria-current="page"] {
   color: var(--bg0);
   background: var(--green);
   box-shadow: 0 4px 12px rgba(168, 192, 128, 0.03);
 }
 
-.control__radio:not(:checked):hover + .control__label {
+.control__label:not([aria-current]):hover,
+.control__label:not([aria-current]):focus-visible {
   color: var(--fg);
   background: var(--bg2);
 }
@@ -610,7 +623,7 @@ body:has(.page-cv:not(.grid--hidden)) .my-header__title {
   padding: 1.2em 2em 3em 2em;
   color: var(--fg);
   font-family: "EB Garamond", Georgia, serif;
-  font-size: 17.83px; /* 16.5px + 1pt; all CV text scales from here via em */
+  font-size: 18.5px; /* 16.5px + 1.5pt, CV em base */
   line-height: 1.35;
 }
 
@@ -695,8 +708,20 @@ body:has(.page-cv:not(.grid--hidden)) .my-header__title {
   margin: 0;
 }
 
+.cv-item h3 a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+.cv-item h3 a:hover,
+.cv-item h3 a:focus {
+  color: var(--green);
+}
+
 .cv-item .position {
-  font-family: "CMUnti", Georgia, serif;
+  font-family: "NewCM Italic", Georgia, serif;
   font-size: 0.97em;
   color: var(--cv-green);
   margin: 0 0 0.35em 0;
@@ -808,6 +833,7 @@ body:has(.page-about:not(.grid--hidden)) .social-links {
 
 .about-profile-image {
   display: block;
+  opacity: 0;
   margin: 0 auto 2em;
   width: 400px;
   height: auto;

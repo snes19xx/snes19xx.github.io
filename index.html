@@ -218,6 +218,25 @@
         align-items: center;
         justify-content: center;
         transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        animation: social-in 0.8s cubic-bezier(0.215, 0.61, 0.355, 1) 0.6s
+          backwards;
+      }
+      .social-icon:nth-child(2) {
+        animation-delay: 0.75s;
+      }
+      .social-icon:nth-child(3) {
+        animation-delay: 0.9s;
+      }
+      @keyframes social-in {
+        from {
+          opacity: 0;
+          transform: translateX(20px);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .social-icon {
+          animation: none;
+        }
       }
       .social-icon:hover {
         transform: translateY(-3px);
@@ -268,16 +287,6 @@
         display: block;
         margin: 0 0 0.5em;
       }
-      .control__radio {
-        position: absolute;
-        z-index: 10;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        cursor: pointer;
-        opacity: 0;
-      }
       .control__label {
         white-space: nowrap;
         display: block;
@@ -289,12 +298,13 @@
         cursor: pointer;
         border-radius: 4px;
       }
-      .control__radio:checked + .control__label {
+      .control__label[aria-current="page"] {
         color: var(--bg0);
         background: var(--green);
         box-shadow: 0 4px 12px rgba(168, 192, 128, 0.03);
       }
-      .control__radio:not(:checked):hover + .control__label {
+      .control__label:not([aria-current]):hover,
+      .control__label:not([aria-current]):focus-visible {
         color: var(--fg);
         background: var(--bg2);
       }
@@ -571,7 +581,6 @@
     <link rel="preload" as="image" href="images/tb_eart.webp" />
     <link rel="preload" as="image" href="images/van.webp" />
     <link rel="preload" as="image" href="images/5_poster.webp" />
-    <script src="anime.min.js" defer></script>
     <script src="main.js" defer></script>
     <meta
       name="google-site-verification"
@@ -632,361 +641,27 @@
       </header>
 
       <div class="content content--side">
-        <div class="control control--grids">
+        <nav class="control control--grids">
           <span class="control__title">navigation</span>
           <div class="control__item">
-            <input
-              class="control__radio"
-              type="radio"
-              name="grid-type"
-              value="page-projects"
-              id="control-projects"
-            />
-            <label class="control__label" for="control-projects"
-              >projects</label
+            <a class="control__label" href="./" aria-current="page"
+              >projects</a
             >
           </div>
           <div class="control__item">
-            <input
-              class="control__radio"
-              type="radio"
-              name="grid-type"
-              value="page-cv"
-              id="control-cv"
-            />
-            <label class="control__label" for="control-cv">cv</label>
+            <a class="control__label" href="cv/">cv</a>
           </div>
           <div class="control__item">
-            <input
-              class="control__radio"
-              type="radio"
-              name="grid-type"
-              value="page-about"
-              id="control-about"
-            />
-            <label class="control__label" for="control-about">about</label>
+            <a class="control__label" href="about/">about</a>
           </div>
           <div class="control__item">
-            <a
-              href="archive/archive.html"
-              class="control__label"
-              style="display: block; padding: 0.5em; border-radius: 4px"
-            >
-              archive
-            </a>
+            <a class="control__label" href="archive/archive.html">archive</a>
           </div>
-        </div>
+        </nav>
       </div>
 
       <div class="content content--center">
         <div class="grid page-projects"></div>
-
-        <div class="grid page-cv grid--hidden" data-nosnippet>
-          <div class="cv-container">
-            <div class="cv-toolbar">
-              <a class="cv-download" href="assets/cv.pdf" download>
-                <svg><use xlink:href="#icon-download"></use></svg>
-                Download CV
-              </a>
-            </div>
-            <div class="cv-section">
-              <h2>Research Interests</h2>
-              <div class="cv-item">
-                <p>
-                  Statistical and machine learning approaches to urban spatial
-                  data — how cities can be modeled, predicted, and understood
-                  through geographic and earth-systems data at fine spatial
-                  scale. My focus is on problems where the spatial relationships
-                  between observations are fundamental to how the data should be
-                  modeled, explored and interpreted.
-                </p>
-              </div>
-            </div>
-
-            <div class="cv-section cv-section--education">
-              <h2>Education</h2>
-              <div class="cv-item cv-item">
-                <div class="cv-item__head">
-                  <h3>University of Toronto, Faculty of Arts and Science</h3>
-                  <span class="date">2026 – 2028</span>
-                </div>
-                <p class="position">Master of Science in Planning (MScPl)</p>
-              </div>
-              <div class="cv-item">
-                <div class="cv-item__head">
-                  <h3>University of Toronto, Faculty of Arts and Science</h3>
-                  <span class="date">2026 · with High Distinctions</span>
-                </div>
-                <p class="position">
-                  Honours Bachelor of Science in Geography, Earth and Data
-                  Sciences
-                </p>
-                <ul>
-                  <li>GPA: 3.92/4.0 · Dean's List Scholar</li>
-                  <li>Nicholas Wemyss Undergraduate Explorers Fund Award</li>
-                  <li>John Horner Undergraduate Scholarship in Geography</li>
-                  <li>
-                    University of Toronto Research Excellence Award (UTEA)
-                  </li>
-                  <li>Undergraduate Computer Applications Award</li>
-                </ul>
-              </div>
-            </div>
-
-            <div class="cv-section">
-              <h2>Research &amp; Professional Experience</h2>
-
-              <div class="cv-item">
-                <div class="cv-item__head">
-                  <h3>
-                    University of Toronto, Spatial Analysis of Urban Systems
-                    (SAUSy) Lab
-                  </h3>
-                  <span class="date">May 2026 – Present</span>
-                </div>
-                <p class="position">
-                  Research Assistant, street-level heat exposure study
-                  (supervisor: Ignacio Tiznado-Aitken)
-                </p>
-                <ul>
-                  <li>
-                    Lead a study that maps street-level heat risk along
-                    Toronto's walking, cycling and transit network from
-                    satellite surface temperature and street-view imagery; first
-                    author of the manuscript in preparation.
-                  </li>
-                  <li>
-                    Built the network as 347,298 points at 30 m spacing,
-                    including 9,054 transit stops, labelled heat risk from a
-                    multi-year Landsat 8/9 summer composite in Google Earth
-                    Engine, and thinned the sample to 70,161 points to limit
-                    spatial leakage.
-                  </li>
-                  <li>
-                    Extracted sky view, tree canopy and built-surface features
-                    by semantic segmentation of street-level imagery, and
-                    trained a LightGBM classifier under spatially blocked
-                    cross-validation, interpreted with SHAP and GeoShapley.
-                  </li>
-                </ul>
-              </div>
-
-              <div class="cv-item">
-                <div class="cv-item__head">
-                  <h3>
-                    University of Toronto, Department of Geography &amp;
-                    Planning
-                  </h3>
-                  <span class="date">January 2026 – Present</span>
-                </div>
-                <p class="position">
-                  Research Assistant, Major Streets study (supervisors: Paul
-                  Hess and Michael Piper)
-                </p>
-                <ul>
-                  <li>
-                    Conduct spatial and parcel-level geometry analysis of the
-                    residential lots along Toronto's major streets, to assess
-                    where the City's policy allowing small apartment buildings
-                    on these streets can add housing.
-                  </li>
-                  <li>
-                    Built a reproducible Python (GeoPandas) workflow that
-                    identifies each lot's street frontage, measures its width,
-                    depth and area from the parcel geometry, and joins zoning,
-                    land use and building age from open City data.
-                  </li>
-                  <li>
-                    Validated the measurements against an independent dataset,
-                    reproduced the City's count of lots with development
-                    potential, and ran a sensitivity analysis on the lot-size
-                    thresholds behind it.
-                  </li>
-                </ul>
-              </div>
-
-              <div class="cv-item">
-                <div class="cv-item__head">
-                  <h3>City of Toronto, Planning Research and Analytics</h3>
-                  <span class="date">May 2026 – August 2026</span>
-                </div>
-                <p class="position">Research Assistant</p>
-                <ul>
-                  <li>
-                    Surveyed Toronto businesses in person to gather employment
-                    and land-use data that inform municipal planning and future
-                    city services.
-                  </li>
-                  <li>
-                    Verified site records and maintained the statistical
-                    databases that support project reporting.
-                  </li>
-                </ul>
-              </div>
-
-              <div class="cv-item">
-                <div class="cv-item__head">
-                  <h3>Web Developer</h3>
-                  <span class="date">2019 – 2023</span>
-                </div>
-                <p class="position">Independent Contractor</p>
-                <ul>
-                  <li>
-                    Built and deployed responsive, custom web applications
-                    (React, Node.js, MongoDB) for 15+ local small businesses.
-                  </li>
-                  <li>
-                    Managed end-to-end project lifecycles from scoping and UI/UX
-                    design to production deployment, hosting, and client
-                    handoff.
-                  </li>
-                </ul>
-              </div>
-            </div>
-
-            <div class="cv-section">
-              <h2>Publications &amp; Presentations</h2>
-              <div class="cv-item">
-                <p>
-                  <strong>Bhandari, S.</strong>, &amp; Tiznado-Aitken, I. (in
-                  preparation). Micro-scale thermal exposure along
-                  active-transport networks: A machine-learning approach using
-                  street view imagery.
-                </p>
-              </div>
-              <div class="cv-item">
-                <p>
-                  <strong>Bhandari, S.</strong> (2025).
-                  <em>Re-Zoning the Yard.</em> ArcGIS StoryMap, featured in the
-                  <a href="https://arcg.is/0qaPa10">Virtual Map Gallery</a> of
-                  Esri Canada's GIS in Education and Research Conference.
-                </p>
-              </div>
-              <div class="cv-item">
-                <p>
-                  <strong>Bhandari, S.</strong> (2026).
-                  <em
-                    >Kensington Market Heritage Conservation District Plan: A
-                    Critical Analysis.</em
-                  >
-                  Research presentation.
-                  <a href="images/slides/slides.html">Slides</a>
-                </p>
-              </div>
-            </div>
-
-            <div class="cv-section">
-              <h2>Teaching Experience</h2>
-              <div class="cv-item">
-                <div class="cv-item__head">
-                  <h3>University of Toronto, Geography &amp; Planning</h3>
-                  <span class="date">October 2026 – Present</span>
-                </div>
-                <p class="position">
-                  Teaching Assistant and Research Assistant, GGR375 Introduction
-                  to Programming in GIS
-                </p>
-                <ul>
-                  <li>
-                    Teaching Assistant (Winter 2027): support third-year
-                    students as they learn to process and analyse geospatial
-                    data in Python (GeoPandas, Rasterio, PySAL) on the
-                    university JupyterHub.
-                  </li>
-                  <li>
-                    Research Assistant, Computation &amp; Data Science Education
-                    Faculty Fellowship: help redesign GGR375 to add AI-assisted
-                    coding and critical evaluation of AI output, keeping its
-                    core GIS programming foundations: reproducible Jupyter
-                    notebooks, new exercises and assignments.
-                  </li>
-                  <li>
-                    Co-run the student feedback phase: survey, interviews and
-                    focus groups with former GGR375 students on how they used AI
-                    and on the course's "Responsible Use of AI" statements.
-                  </li>
-                </ul>
-              </div>
-            </div>
-
-            <div class="cv-section">
-              <h2>Skills</h2>
-              <div class="cv-item">
-                <div class="skill-category">
-                  <strong>GIS &amp; Spatial Analysis</strong>
-                  <p>
-                    ArcGIS Pro, QGIS, GeoPandas, Rasterio, Shapely, GDAL/OGR,
-                    OSMnx, PySAL, NetworkX, Google Earth Engine
-                  </p>
-                </div>
-                <div class="skill-category">
-                  <strong>Programming &amp; Data</strong>
-                  <p>
-                    Python, JavaScript, TypeScript, SQL, Bash, NumPy, SciPy,
-                    Pandas, Polars
-                  </p>
-                </div>
-                <div class="skill-category">
-                  <strong>AI &amp; Machine Learning</strong>
-                  <p>
-                    PyTorch, PyTorch Lightning, scikit-learn, LightGBM, SHAP,
-                    Hugging Face Transformers, semantic segmentation
-                    (SegFormer), OpenCV
-                  </p>
-                </div>
-                <div class="skill-category">
-                  <strong>Visualization, Web &amp; Graphics</strong>
-                  <p>
-                    D3.js, THREE.js, GLSL/WebGL, Canvas 2D, Node.js, Tauri,
-                    Leaflet, Folium, Matplotlib, Seaborn, Figma, Illustrator,
-                    Photoshop, InDesign
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            <div class="cv-section">
-              <h2>Professional &amp; Community Affiliations</h2>
-              <div class="cv-item">
-                <p>
-                  <strong>Kensington Market Community Land Trust (KMCLT)</strong
-                  >, Community Member
-                </p>
-                <p>
-                  <strong>Canadian Institute of Planners (CIP)</strong>, Student
-                  Member since 2023
-                </p>
-                <p>
-                  <strong>American Planning Association (APA)</strong>, Student
-                  Member since 2023
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="grid page-about grid--hidden">
-          <div class="about-container">
-            <img
-              data-src="images/about.webp"
-              alt="Sandesh Bhandari"
-              class="about-profile-image"
-              width="800"
-              height="600"
-            />
-            <p class="about-intro">
-              I map cities, analyze earth systems, and write code to automate
-              spatial workflows. My focus is translating raw geographic data
-              into practical policy for climate resilience and infrastructure
-              development. I like figuring out how physical spaces connect, and
-              I read a lot.
-            </p>
-
-            <div class="credits-section">
-              <p class="copyright">© 2026 Sandesh Bhandari</p>
-            </div>
-          </div>
-        </div>
       </div>
     </main>
 

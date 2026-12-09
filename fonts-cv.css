@@ -1,13 +1,13 @@
 @font-face {
-  font-family: "CMUnti";
-  src: url("fonts/cmunti.woff2") format("woff2");
+  font-family: "NewCM Italic";
+  src: url("fonts/newcm10-bookitalic.woff2") format("woff2");
   font-weight: normal;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "Computer Modern";
-  src: url("fonts/cmunrm.woff2") format("woff2");
+  src: url("fonts/newcm10-book.woff2") format("woff2");
   font-weight: normal;
   font-style: normal;
   font-display: swap;

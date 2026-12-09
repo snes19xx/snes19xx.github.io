@@ -1,8 +1,3 @@
-(function () {
-  const projectsRadio = document.getElementById("control-projects");
-  if (projectsRadio) projectsRadio.checked = true;
-})();
-
 const portfolioItems = [
   {
     title: "three.lab",
@@ -76,8 +71,6 @@ const portfolioItems = [
     link: "https://snes19xx.github.io/maps/",
   },
 ];
-
-let currentPage = "page-projects";
 
 function generateProjectsGrid() {
   const grid = document.querySelector(".page-projects");
@@ -198,24 +191,8 @@ function fitOverlayText() {
 let fitResizeTimer;
 window.addEventListener("resize", () => {
   clearTimeout(fitResizeTimer);
-  fitResizeTimer = setTimeout(() => {
-    if (currentPage === "page-projects") fitOverlayText();
-  }, 150);
+  fitResizeTimer = setTimeout(fitOverlayText, 150);
 });
-
-function animateProjectsGrid() {
-  fitOverlayText();
-  const items = document.querySelectorAll(".page-projects .grid__item");
-  anime.set(items, { opacity: 0, scale: 0.8 });
-  anime({
-    targets: items,
-    opacity: [0, 1],
-    scale: [0.8, 1],
-    duration: 600,
-    delay: anime.stagger(60, { grid: [4, 3], from: "center" }),
-    easing: "spring(1, 80, 10, 0)",
-  });
-}
 
 function animateCVSections() {
   const sections = document.querySelectorAll(".cv-section");
@@ -245,11 +222,7 @@ function animateAboutPage() {
       easing: "easeOutQuad",
     });
 
-  if (profileImg.dataset.src) {
-    profileImg.addEventListener("load", runProfileAnim, { once: true });
-    profileImg.src = profileImg.dataset.src;
-    delete profileImg.dataset.src;
-  } else if (profileImg.complete) {
+  if (profileImg.complete) {
     runProfileAnim();
   } else {
     profileImg.addEventListener("load", runProfileAnim, { once: true });
@@ -265,76 +238,11 @@ function animateAboutPage() {
   });
 }
 
-function loadCVFonts() {
-  if (document.getElementById("cv-fonts")) return;
-  const link = document.createElement("link");
-  link.id = "cv-fonts";
-  link.rel = "stylesheet";
-  link.href = "fonts-cv.css";
-  document.head.appendChild(link);
-}
-
-document.querySelectorAll(".control__radio").forEach((radio) => {
-  radio.addEventListener("change", function () {
-    if (this.checked) {
-      const newPage = this.value;
-      const oldPageEl = document.querySelector(`.${currentPage}`);
-      const newPageEl = document.querySelector(`.${newPage}`);
-
-      anime({
-        targets: oldPageEl,
-        scale: [1, 0.95],
-        opacity: [1, 0],
-        rotateX: [0, -10],
-        duration: 260,
-        easing: "easeInCubic",
-        complete: () => {
-          if (oldPageEl) oldPageEl.classList.add("grid--hidden");
-          if (newPage === "page-cv") loadCVFonts();
-          if (newPageEl) newPageEl.classList.remove("grid--hidden");
-
-          anime({
-            targets: newPageEl,
-            scale: [1.05, 1],
-            opacity: [0, 1],
-            rotateX: [10, 0],
-            duration: 375,
-            easing: "easeOutExpo",
-            complete: () => {
-              currentPage = newPage;
-              setTimeout(() => {
-                if (newPage === "page-projects") {
-                  animateProjectsGrid();
-                } else if (newPage === "page-cv") {
-                  animateCVSections();
-                } else if (newPage === "page-about") {
-                  animateAboutPage();
-                }
-              }, 50);
-            },
-          });
-        },
-      });
-    }
-  });
-});
-
-function animateSocialIcons() {
-  const icons = document.querySelectorAll(".social-icon");
-  anime({
-    targets: icons,
-    opacity: [0, 1],
-    translateX: [20, 0],
-    duration: 800,
-    delay: anime.stagger(150, { start: 600 }),
-    easing: "easeOutCubic",
-  });
-}
-
 document.addEventListener("DOMContentLoaded", () => {
   generateProjectsGrid();
-  animateSocialIcons();
   document.fonts.ready.then(fitOverlayText);
+  if (document.querySelector(".page-cv")) animateCVSections();
+  if (document.querySelector(".page-about")) animateAboutPage();
 
   // theme toggle
   document
