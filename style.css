@@ -847,8 +847,8 @@ body:has(.page-about:not(.grid--hidden)) .social-links {
 
 .about-intro {
   font-family: "Computer Modern";
-  font-size: 1.2em;
-  line-height: 1.8;
+  font-size: 1.5em;
+  line-height: 1.45;
   color: var(--fg);
   margin-bottom: 3em;
   text-align: center;
@@ -857,6 +857,14 @@ body:has(.page-about:not(.grid--hidden)) .social-links {
   margin-right: auto;
   opacity: 0;
   transform: translateY(20px);
+}
+
+.about-intro p {
+  margin: 0;
+}
+
+.about-intro .about-greeting {
+  margin-bottom: 1.1em;
 }
 
 .credits-section {
@@ -915,6 +923,9 @@ body:has(.page-about:not(.grid--hidden)) .social-links {
   .about-profile-image {
     width: 100%;
     max-width: 300px;
+  }
+  .about-intro {
+    font-size: 1.25em;
   }
   .cv-container {
     padding: 1.2em 1em 3em 1em;

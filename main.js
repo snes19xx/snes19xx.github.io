@@ -12,8 +12,8 @@ const portfolioItems = [
     title: "Cassini",
     desc: "3D web application that follows NASA's Cassini spacecraft through the Saturn system, ending with the Grand Finale atmospheric disintegration on September 15, 2017.",
     tags: ["Typescript"],
-    image: "images/cassini_poster.webp",
     video: "images/cassini.mp4",
+    poster: "images/cassini_poster.webp",
     link: "https://snes19xx.github.io/Cassini/",
   },
   {
