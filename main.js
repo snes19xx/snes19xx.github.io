@@ -23,13 +23,12 @@ const portfolioItems = [
     image: "images/tb_uh.webp",
     link: "https://snes19xx.github.io/Toronto_urbanheatislands",
   },
-
   {
-    title: "Earth in Hues",
-    desc: "A geospatial project for computing area-weighted mean spectral signatures across land cover categories using satellite imagery, elevation data, and land classification rasters.",
-    tags: ["Python", "JavaScript"],
-    image: "images/tb_eart.webp",
-    link: "https://snes19xx.github.io/earth-in-hues/",
+    title: "Sunshine Coast 3D map",
+    desc: "Interactive 3D terrain and ocean floor map of Howe Sound and the Strait of Georgia, BC, built with real LiDAR and bathymetry data.",
+    tags: ["Typescript", "GLSL"],
+    image: "images/scoast.webp",
+    link: "https://snes19xx.github.io/Salish-Sea-3d-map/",
   },
 
   {
@@ -55,13 +54,12 @@ const portfolioItems = [
     image: "images/510.webp",
     link: "https://snes19xx.github.io/510-SPADINA-MODEL",
   },
-
   {
-    title: "Vancouver Night Sky",
-    desc: "Interactive map of sky brightness across southwestern BC. Shows Bortle class, naked-eye limiting magnitude, visible object count, and more.",
+    title: "Earth in Hues",
+    desc: "A geospatial project for computing area-weighted mean spectral signatures across land cover categories using satellite imagery, elevation data, and land classification rasters.",
     tags: ["Python", "JavaScript"],
-    image: "images/van.webp",
-    link: "https://snes19xx.github.io/vancouver-night-sky/",
+    image: "images/tb_eart.webp",
+    link: "https://snes19xx.github.io/earth-in-hues/",
   },
   {
     title: "MAPS",
