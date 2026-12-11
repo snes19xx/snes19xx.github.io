@@ -24,8 +24,8 @@ const portfolioItems = [
     link: "https://snes19xx.github.io/Toronto_urbanheatislands",
   },
   {
-    title: "Sunshine Coast 3D map",
-    desc: "Interactive 3D terrain and ocean floor map of Howe Sound and the Strait of Georgia, BC, built with real LiDAR and bathymetry data.",
+    title: "Sea to Sky",
+    desc: "Interactive 3D map of British Columbia's fjord coast, from Horseshoe Bay to Halfmoon Bay, built on real LiDAR elevation and seafloor bathymetry.",
     tags: ["Typescript", "GLSL"],
     image: "images/scoast.webp",
     link: "https://snes19xx.github.io/Salish-Sea-3d-map/",
